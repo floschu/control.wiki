@@ -42,5 +42,18 @@ val valueController = Controller<Action, Mutation, State>(
             is Mutation.SetMutatedValue -> previousState.copy(value = mutation.mutatedValue)
         }
     }
+
+    // A `CoroutineScope` used to launch the `state` `Flow` in. For testing override with `TestCoroutineScope`
+    scope = someCoroutineScope,
+
+    // Configuration to define how a `Controller` logs its state errors and operations
+    logConfiguration = LogConfiguration.Custom(tag = "MyValueController", logger = ::println)
 )
 ```
+
+# how to dispose a controller
+
+The `Controller` *lives* as long as the `state` `Flow` is active. How long it stays active depends:
+
+* on the one hand it is tied to the `scope` that can be provided to the `Controller` via the constructor, meaning when `scope` is cancelled, the `Controller` dies
+* on the other hand when `Controller.cancel` is called, the `Controller` dies too
