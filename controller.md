@@ -2,6 +2,8 @@ A `Controller` is an UI-independent class that stores and controls the state of 
 
 A `Controller` has no dependency to a view, so it can easily be unit tested.
 
+* TODO action->mutation->state graphic
+
 ``` kotlin
 // action triggered by view
 sealed class Action {
@@ -42,5 +44,3 @@ val valueController = Controller<Action, Mutation, State>(
     }
 )
 ```
-
-* TODO action->mutation->state graphic
