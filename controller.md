@@ -3,7 +3,44 @@ A `Controller` is an UI-independent class that stores and controls the state of 
 A `Controller` has no dependency to a view, so it can easily be unit tested.
 
 ``` kotlin
-val controller = TODO
+// action triggered by view
+sealed class Action {
+    data class SetValue(val value: Int) : Action()
+}
+ 
+// mutation that is used to alter the state
+sealed class Mutation {
+    data class SetMutatedValue(val mutatedValue: Int) : Mutation()
+}
+ 
+// immutable state
+data class State(
+    val value: Int
+)
+
+val valueController = Controller<Action, Mutation, State>(
+
+    // we start with the initial state
+    initialState = State(value = 0),
+
+    // every action is transformed into [0..n] mutations
+    mutator = { action ->
+        when (action) {
+            is Action.SetValue -> flow {
+                delay(5000) // some asynchronous action
+                emit(Mutation.SetMutatedValue(action.value))
+            }
+        }
+    },
+
+    // every mutation is used to reduce the previous state to a 
+    // new state that is then published to the view
+    reducer = { previousState, mutation ->
+        when (mutation) {
+            is Mutation.SetMutatedValue -> previousState.copy(value = mutation.mutatedValue)
+        }
+    }
+)
 ```
 
 * TODO action->mutation->state graphic
