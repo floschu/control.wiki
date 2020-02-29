@@ -4,4 +4,5 @@
 * [testing](https://github.com/floschu/control/wiki/controller-testing)
   * [controller testing](https://github.com/floschu/control/wiki/controller-testing)
   * [view testing](https://github.com/floschu/control/wiki/view-testing)
+* [logging](https://github.com/floschu/control/wiki/logging)
 * [helpers](https://github.com/floschu/control/wiki/helpers)
