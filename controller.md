@@ -25,7 +25,7 @@ val valueController = someCoroutineScope.createController<Action, Mutation, Stat
     initialState = State(value = 0),
 
     // every action is transformed into [0..n] mutations
-    mutator = { action, _ ->
+    mutator = Mutator { action ->
         when (action) {
             is Action.SetValue -> flow {
                 delay(5000) // some asynchronous action
@@ -36,7 +36,7 @@ val valueController = someCoroutineScope.createController<Action, Mutation, Stat
 
     // every mutation is used to reduce the previous state to a 
     // new state that is then published to the view
-    reducer = { previousState, mutation ->
+    reducer = Reducer { previousState, mutation ->
         when (mutation) {
             is Mutation.SetMutatedValue -> previousState.copy(value = mutation.mutatedValue)
         }
