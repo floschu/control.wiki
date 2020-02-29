@@ -1,5 +1,3 @@
-**control**
-
 * [controller](https://github.com/floschu/control/wiki/controller)
 * [view](https://github.com/floschu/control/wiki/view)
 * [transformations](https://github.com/floschu/control/wiki/transformations)
