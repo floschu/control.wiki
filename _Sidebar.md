@@ -1,4 +1,4 @@
-# control
+## control
 
 * [controller](https://github.com/floschu/control/wiki/controller)
 * [view](https://github.com/floschu/control/wiki/view)
