@@ -1,3 +1,4 @@
+![](https://github.com/floschu/control/blob/develop/.media/control.png?raw=true)
 
 * [controller](https://github.com/floschu/control/wiki/controller)
 * [view](https://github.com/floschu/control/wiki/view)
