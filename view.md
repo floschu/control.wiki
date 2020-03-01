@@ -11,7 +11,7 @@ class View(
 
     fun onCreate() {
         // bind view actions to Controller.action
-        binding.setValueButton.clicks()
+       setValueButton.clicks()
             .map { ValueController.Action.SetValue(value = 3) }
             .onEach { valueController.dispatch(it) }
             .launchIn(scope = viewScope)
@@ -20,7 +20,7 @@ class View(
         valueController.state.map { it.value }
             .distinctUntilChanged()
             .map { "$it" }
-            .onEach { binding.valueTextView.text = it }
+            .onEach { valueTextView.text = it }
             .launchIn(scope = viewScope)
     }
 }
