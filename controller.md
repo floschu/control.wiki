@@ -36,7 +36,7 @@ val valueController = someCoroutineScope.createController<Action, Mutation, Stat
 
     // every mutation is used to reduce the previous state to a 
     // new state that is then published to the view
-    reducer = Reducer { previousState, mutation ->
+    reducer = Reducer { mutation, previousState ->
         when (mutation) {
             is Mutation.SetMutatedValue -> previousState.copy(value = mutation.mutatedValue)
         }
