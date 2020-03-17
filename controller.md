@@ -25,7 +25,7 @@ val valueController = someCoroutineScope.createController<Action, Mutation, Stat
     initialState = State(value = 0),
 
     // every action is transformed into [0..n] mutations
-    mutator = Mutator { action ->
+    mutator = Mutator { action, _, _ ->
         when (action) {
             is Action.SetValue -> flow {
                 delay(5000) // some asynchronous action
