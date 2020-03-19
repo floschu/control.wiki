@@ -3,14 +3,16 @@
 to test a `Controller` either use `Controller.currentState`:
 
 ``` kotlin
+private val testCoroutineScope = TestCoroutineScope()
+
 @Test
-fun testController() = testCoroutineScope.runBlockingTest {
+fun testController() {
     // given
-    val sut = //create ValueController
+    val sut = // create ValueController from testCoroutineScope
 
     // when
     sut.action(Action.SetValue(3))
-    advanceTimeBy(5000)
+    testCoroutineScope.advanceTimeBy(5000)
 
     // then
     assertEquals(3, sut.currentState.value)
@@ -24,14 +26,14 @@ This can be done fairly easy with a TestFlow from [flow-test-extensions](https:/
 
 ``` kotlin
 @Test
-fun testController() = testCoroutineScope.runBlockingTest {
+fun testController() {
     // given
-    val sut = //create ValueController
-    val testFlow = sut.state.testIn(scope = this)
+    val sut = // create ValueController from testCoroutineScope
+    val testFlow = sut.state.testIn(scope = testCoroutineScope)
 
     // when
     sut.action(Action.SetValue(3))
-    advanceTimeBy(5000)
+    testCoroutineScope.advanceTimeBy(5000)
 
     // then
     testFlow expect noErrors()
