@@ -8,7 +8,7 @@ a possible use case for this transformation could be to implement an initial act
 
 ``` kotlin
 val controller = scope.createController<Action, Mutation, State>(
-    actionsTransformer = Transformer { actions ->
+    actionsTransformer = { actions ->
         actions.onStart { emit(Action.InitialLoad) }
     }
     ...,
@@ -23,7 +23,7 @@ a possible use case is merging a global state with the `Controller` state:
 val userSession: Flow<Session>
 
 val controller = scope.createController<Action, Mutation, State>(
-    mutationsTransformer = Transformer { mutations ->
+    mutationsTransformer = { mutations ->
         flowOf(mutations, userSession.map { Mutation.SetSession(it) }).flattenMerge()
     }
     ...,
