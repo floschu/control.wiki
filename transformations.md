@@ -24,7 +24,7 @@ val userSession: Flow<Session>
 
 val controller = scope.createController<Action, Mutation, State>(
     mutationsTransformer = { mutations ->
-        flowOf(mutations, userSession.map { Mutation.SetSession(it) }).flattenMerge()
+        merge(mutations, userSession.map { Mutation.SetSession(it) })
     }
     ...,
 )
