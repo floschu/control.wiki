@@ -48,7 +48,9 @@ since `initialState`, `mutator`, `reducer` and the different transformation func
 
 # controller lifetime
 
-the `Controller` *lives* as long as the `CoroutineScope` is active that it is built in. the `state` `Flow` itself is created once `Controller.state`, `Controller.currentState` or `Controller.dispatch(...)` are accessed.
+the `Controller` *lives* as long as the `CoroutineScope` is active that it is built in.
+
+the `state` `Flow` itself is started, depending on the `CoroutineStart` parameter available in the `builders.kt`. the default selection is `CoroutineStart.LAZY`, which starts the `state` once `Controller.state`, `Controller.currentState` or `Controller.dispatch(...)` are accessed.
 
 # errors
 
