@@ -31,3 +31,15 @@ val controller = scope.createController<Action, Mutation, State>(
 ```
 
 every time `userSession` emits a new session, its gets reduced into the `Controller.state` via `Mutation.SetSession`
+
+# statesTransformer
+
+ 🤷‍♂️
+
+``` kotlin
+
+val controller = scope.createController<Action, Mutation, State>(
+    statesTransformer = { states -> states.onEach { println("new state: $it") } }
+    ...,
+)
+```
