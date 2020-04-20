@@ -3,3 +3,15 @@ a configuration to define how a `Controller` logs its actions, mutations, state 
 * `None`: logs nothing.
 * `Println`: Uses `println` to log.
 * `Custom`: allows to attach a custom logger.
+
+
+The `Custom` logger allows to filter specific `ControllerEvent`s:
+
+``` kotlin
+val controller = scope.createController<Action, Mutation, State>(
+    controllerLog = ControllerLog.Custom { message ->
+        if (event is ControllerEvent.State) println(message)
+    }
+    ...,
+)
+```
