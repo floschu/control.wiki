@@ -11,5 +11,3 @@ a use case is the `Controller.dispatch(Action)` that can not be implemented via 
 # Flow.takeUntil(Flow)
 
 an extension method for a `Flow` that cancels the original `Flow` if the provided other `Flow` emits.
-
-can be used in conjunction with a `Mutator` to cancel an ongoing `Flow` if a specific `Action` is triggered by the view. See example in [GithubViewModel](https://github.com/floschu/control/blob/develop/example-github/src/main/kotlin/at/florianschuster/control/githubexample/search/GithubViewModel.kt#L59).
