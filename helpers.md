@@ -6,7 +6,7 @@ a bind method is an extension function for `Flow`, similar to an `Flow.onEach` w
 
 a use case is the `Controller.dispatch(Action)` that can not be implemented via lambda reference with `onEach`:
 
-`.onEach { viewModel.controller.dispatch(it) }` --> `.bind(to = viewModel.controller::dispatch)`
+`.onEach { controller.dispatch(it) }` --> `.bind(to =controller::dispatch)`
 
 # Flow.takeUntil(Flow)
 
