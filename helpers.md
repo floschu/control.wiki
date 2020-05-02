@@ -10,4 +10,8 @@ a use case is the `Controller.dispatch(Action)` that can not be implemented via 
 
 # Flow.takeUntil(Flow)
 
-an extension method for a `Flow` that cancels the original `Flow` if the provided other `Flow` emits.
+discard any emissions by a `Flow` after the other `Flow` emits an item or completes.
+
+# Flow.takeUntil(Boolean)
+
+discard any emissions by a `Flow` if emission matches the given `predicate`.
