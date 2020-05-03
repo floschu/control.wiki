@@ -21,8 +21,7 @@ fun testController() {
 
 # state
 
-or test the `Controller.state` `Flow`.
-This can be done fairly easy with a TestFlow from [coroutines-test-extensions](https://github.com/floschu/coroutines-test-extensions):
+or test the `Controller.state` `Flow`. this can be done fairly easy with a `TestFlow` from [coroutines-test-extensions](https://github.com/floschu/coroutines-test-extensions):
 
 ``` kotlin
 private val testCoroutineScope = TestCoroutineScope()
