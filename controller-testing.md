@@ -66,5 +66,5 @@ testCoroutineScope.advanceTimeBy(delayTimeMillis = 5000)
 
 # examples
 
-*   [CounterControllerTest](https://github.com/floschu/control/tree/develop/example-counter/src/test/kotlin/at/florianschuster/control/counterexample/CounterControllerTest.kt) for [CounterController](https://github.com/floschu/control/tree/develop/example-counter/src/main/kotlin/at/florianschuster/control/counterexample/CounterController.kt)
-*   [GithubViewModelTest](https://github.com/floschu/control/tree/develop/example-github/src/test/kotlin/at/florianschuster/control/githubexample/search/GithubViewModelTest.kt) for [GithubViewModel](https://github.com/floschu/control/tree/develop/example-github/src/main/kotlin/at/florianschuster/control/githubexample/search/GithubViewModel.kt)
+*   [CounterControllerTest](https://github.com/floschu/control/tree/develop/examples/example-counter/src/test/kotlin/at/florianschuster/control/counterexample/CounterControllerTest.kt) for [CounterController](https://github.com/floschu/control/tree/develop/examples/example-counter/src/main/kotlin/at/florianschuster/control/counterexample/CounterController.kt)
+*   [GithubViewModelTest](https://github.com/floschu/control/tree/develop/examples/example-github/src/test/kotlin/at/florianschuster/control/githubexample/search/GithubViewModelTest.kt) for [GithubViewModel](https://github.com/floschu/control/tree/develop/examples/example-github/src/main/kotlin/at/florianschuster/control/githubexample/search/GithubViewModel.kt)
