@@ -1,15 +1,17 @@
-a consumer or view that binds its ui to a controller, can be tested by setting the `Controller.stubEnabled` to true and then using `Controller.stub` for stubbing.
+a consumer or view that binds its ui to a controller, can be tested by accessing the `Controller.stub()`. once accessed, the `Controller` is stubbed and cannot be un-stubbed.
 
-if the stub is enabled, `Controller.mutate()` and `Controller.reduce()` are not executed.
+when stubbed, `Controller.mutate()` and `Controller.reduce()` are not executed.
 
-to check if actions are correctly triggered by a consumer use `Controller.stub.actions` to get an ordered `List<Action>`. to check if state is correctly rendered use `Controller.stub.state(State)` to instantly trigger a `Controller.state` emission.
+* use `ControllerStub.dispatchedActions : List<Action>` to verify if view bindings trigger the correct actions
+* use `ControllerStub.emitState(State)` to verify if `Controller.state` is correctly bound to a view
+
 
 ``` kotlin
 @Test
 fun valueButtonClickTriggersCorrectAction() {
     // given
     val controller = //create ValueController
-    val view = View(controller.apply { stubEnabled = true })
+    val view = View(controller.apply { stub() })
     
     // when
     onView(withId(R.id.setValueButton)).perform(click())
@@ -17,7 +19,7 @@ fun valueButtonClickTriggersCorrectAction() {
     // then
     assertEquals(
         Action.SetValue(value = 3), 
-        controller.stub.actions.last()
+        controller.stub().dispatchedActions.last()
     )
 }
 
@@ -26,10 +28,10 @@ fun stubbedStateUpdatesTextViewText() {
     // given
     val expectedValue = 42
     val controller = //create ValueController
-    val view = View(controller.apply { stubEnabled = true })
+    val view = View(controller.apply { stub() })
     
     // when
-    controller.stub.setState(State(value = expectedValue))
+    controller.stub.emitState(State(value = expectedValue))
     
     // then
     onView(withId(R.id.valueTextView))
