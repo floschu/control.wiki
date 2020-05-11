@@ -18,8 +18,10 @@ data class State(
     val value: Int
 )
 
+typealias ValueController = Controller<Action, Mutation, State>
+
 // Controller is created in someCoroutineScope
-val valueController = someCoroutineScope.createController<Action, Mutation, State>(
+val valueController : ValueController = someCoroutineScope.createController<Action, Mutation, State>(
 
     // we start with the initial state
     initialState = State(value = 0),
