@@ -18,7 +18,7 @@ data class State(
     val value: Int
 )
 
-// Controller is created in someCoroutineScope
+// Controller is created in a CoroutineScope
 val valueController = someCoroutineScope.createController<Action, Mutation, State>(
 
     // we start with the initial state
@@ -29,7 +29,8 @@ val valueController = someCoroutineScope.createController<Action, Mutation, Stat
         when (action) {
             is Action.SetValue -> flow {
                 delay(5000) // some asynchronous action
-                emit(Mutation.SetMutatedValue(action.value))
+                val mutatedValue = action.value + 1
+                emit(Mutation.SetMutatedValue(mutatedValue))
             }
         }
     },
