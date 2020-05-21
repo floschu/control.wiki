@@ -12,6 +12,8 @@ interface Controller<Action, Mutation, State> {
 
 # example
 
+a `Controller` is built via extension functions on a `CoroutineScope`
+
 ``` kotlin
 // action triggered by view
 sealed class Action {
