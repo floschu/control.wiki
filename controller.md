@@ -43,6 +43,10 @@ val valueController = someCoroutineScope.createController<Action, Mutation, Stat
         }
     }
 )
+
+val state: Flow<State> = valueController.state
+val currentState: State = valueController.currentState
+valueController.dispatch(Action.SetValue(value = 1))
 ```
 
 since `initialState`, `mutator`, `reducer` and the different transformation functions can be provided via the constructor of the `Controller`, a high degree of composition is possible.
