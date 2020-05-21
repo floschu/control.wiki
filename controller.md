@@ -55,7 +55,7 @@ val valueController = someCoroutineScope.createController<Action, Mutation, Stat
 )
 ```
 
-since `initialState`, `mutator`, `reducer` and the different transformation functions can be provided via the constructor of the `Controller`, a high degree of composition is possible.
+since `initialState`, `mutator`, `reducer` and the different transformation functions can be provided via the builder of the `Controller`, a high degree of composition is possible.
 
 # controller lifetime
 
