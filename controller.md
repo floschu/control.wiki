@@ -3,6 +3,15 @@ A [Controller](https://github.com/floschu/control/tree/develop/control-core/src/
 <p align="center"><img alt="flow" width="800" src="https://github.com/floschu/control/blob/develop/.media/controller_flow.png?raw=true"></p>
 
 ``` kotlin
+interface Controller<Action, Mutation, State> {
+    fun dispatch(action: Action)
+    val currentState: State
+    val state: Flow<State>
+}
+```
+
+
+``` kotlin
 // action triggered by view
 sealed class Action {
     data class SetValue(val value: Int) : Action()
@@ -43,10 +52,6 @@ val valueController = someCoroutineScope.createController<Action, Mutation, Stat
         }
     }
 )
-
-val state: Flow<State> = valueController.state
-val currentState: State = valueController.currentState
-valueController.dispatch(Action.SetValue(value = 1))
 ```
 
 since `initialState`, `mutator`, `reducer` and the different transformation functions can be provided via the constructor of the `Controller`, a high degree of composition is possible.
