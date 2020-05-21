@@ -10,6 +10,7 @@ interface Controller<Action, Mutation, State> {
 }
 ```
 
+# example
 
 ``` kotlin
 // action triggered by view
