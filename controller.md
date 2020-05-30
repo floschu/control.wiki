@@ -10,7 +10,7 @@ interface Controller<Action, Mutation, State> {
 }
 ```
 
-# example
+# builder
 
 a `Controller` is built via extension functions on a `CoroutineScope`
 
