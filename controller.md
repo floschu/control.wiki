@@ -63,7 +63,7 @@ since `initialState`, `mutator`, `reducer` and the different transformation func
 
 the `Controller` *lives* as long as the `CoroutineScope` is active that it is built in.
 
-the `state` `Flow` itself is started (meaning accepting actions, mutating and reducing), depending on the `CoroutineStart` parameter available in the `builders.kt`. the default selection is `CoroutineStart.LAZY`, which starts the `state` once `Controller.state`, `Controller.currentState` or `Controller.dispatch(...)` are accessed.
+the internal state machine is started (meaning accepting actions, mutating and reducing), depending on the `ControllerStart` parameter available in the builders. the default selection is `ControllerStart.Lazy`, which starts the state machine once `Controller.state`, `Controller.currentState` or `Controller.dispatch(...)` are accessed.
 
 # errors
 
