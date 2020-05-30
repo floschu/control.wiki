@@ -12,7 +12,7 @@ interface Controller<Action, Mutation, State> {
 
 # builder
 
-a `Controller` is built via extension function on a `CoroutineScope`
+a regular `Controller` is built via extension function on a `CoroutineScope`
 
 ``` kotlin
 // action triggered by view
@@ -59,7 +59,7 @@ val valueController = someCoroutineScope.createController<Action, Mutation, Stat
 
 since `initialState`, `mutator`, `reducer` and the different transformation functions can be provided via the builder of the `Controller`, a high degree of composition is possible.
 
-# controller lifetime
+## lifetime
 
 the `Controller` *lives* as long as the `CoroutineScope` is active that it is built in.
 
