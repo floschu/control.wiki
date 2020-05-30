@@ -12,7 +12,7 @@ interface Controller<Action, Mutation, State> {
 
 # builder
 
-a `Controller` is built via extension functions on a `CoroutineScope`
+a `Controller` is built via extension function on a `CoroutineScope`
 
 ``` kotlin
 // action triggered by view
