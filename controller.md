@@ -3,7 +3,7 @@ A [Controller](https://github.com/floschu/control/tree/develop/control-core/src/
 <p align="center"><img alt="flow" width="800" src="https://github.com/floschu/control/blob/develop/.media/controller_flow.png?raw=true"></p>
 
 ``` kotlin
-interface Controller<Action, Mutation, State> {
+interface Controller<Action, State> {
     fun dispatch(action: Action)
     val state: StateFlow<State>
 }
