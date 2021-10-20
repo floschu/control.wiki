@@ -20,7 +20,7 @@ sealed class Action {
 }
  
 // mutation that is used to alter the state
-sealed class Mutation {
+private sealed class Mutation {
     data class SetMutatedValue(val mutatedValue: Int) : Mutation()
 }
  
