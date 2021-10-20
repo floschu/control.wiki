@@ -8,14 +8,14 @@ private val testCoroutineScope = TestCoroutineScope()
 @Test
 fun testController() {
     // given
-    val sut = // create ValueController from testCoroutineScope
+    val sut = // create Controller from testCoroutineScope
 
     // when
-    sut.action(Action.SetValue(3))
+    sut.action(Action.SetCounter(3))
     testCoroutineScope.advanceTimeBy(5000)
 
     // then
-    assertEquals(3, sut.currentState.value)
+    assertEquals(3, sut.state.value.counterValue)
 }
 ```
 
@@ -29,7 +29,7 @@ private val testCoroutineScope = TestCoroutineScope()
 @Test
 fun testController() {
     // given
-    val sut = // create ValueController from testCoroutineScope
+    val sut = // create Controller from testCoroutineScope
     val testFlow = sut.state.testIn(scope = testCoroutineScope)
 
     // when
