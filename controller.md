@@ -26,14 +26,14 @@ sealed class Mutation {
  
 // immutable state
 data class State(
-    val value: Int
+    val counterValue: Int
 )
 
 // Controller is created in a CoroutineScope
 val valueController = someCoroutineScope.createController<Action, Mutation, State>(
 
     // we start with the initial state
-    initialState = State(value = 0),
+    initialState = State(counterValue = 0),
 
     // every action is transformed into [0..n] mutations
     mutator = { action ->
@@ -50,7 +50,7 @@ val valueController = someCoroutineScope.createController<Action, Mutation, Stat
     // new state that is then published to the view
     reducer = { mutation, previousState ->
         when (mutation) {
-            is Mutation.SetMutatedValue -> previousState.copy(value = mutation.mutatedValue)
+            is Mutation.SetMutatedValue -> previousState.copy(counterValue = mutation.mutatedValue)
         }
     }
 )
