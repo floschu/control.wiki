@@ -17,7 +17,7 @@ class View(
             .launchIn(scope = viewScope)
             
         // bind Controller.state to view
-        valueController.state.map { it.value }
+        valueController.state.map { it.counterValue }
             .distinctUntilChanged()
             .map { "$it" }
             .onEach { valueTextView.text = it }
@@ -39,13 +39,13 @@ override fun onCreate(savedInstanceState: Bundle?) {
     setContentView(R.layout.activity_main)
 
     val controller = scope.createController(
-        initialState = State(counter = savedInstanceState?.getInt(counterValueKey) ?: 0),
+        initialState = State(counterValue = savedInstanceState?.getInt(counterValueKey) ?: 0),
         ...
     )
 }
 
 override fun onSaveInstanceState(outState: Bundle) {
     super.onSaveInstanceState(outState)
-    outState.putInt(counterValueKey, controller.state.value.counter)
+    outState.putInt(counterValueKey, controller.state.value.counterValue)
 }
 ```
