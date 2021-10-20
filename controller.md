@@ -5,8 +5,7 @@ A [Controller](https://github.com/floschu/control/tree/develop/control-core/src/
 ``` kotlin
 interface Controller<Action, Mutation, State> {
     fun dispatch(action: Action)
-    val currentState: State
-    val state: Flow<State>
+    val state: StateFlow<State>
 }
 ```
 
@@ -63,7 +62,7 @@ since `initialState`, `mutator`, `reducer` and the different transformation func
 
 the `Controller` *lives* as long as the `CoroutineScope` is active that it is built in.
 
-the internal state machine is started (meaning accepting actions, mutating and reducing), depending on the `ControllerStart` parameter available in the builders. the default selection is `ControllerStart.Lazy`, which starts the state machine once `Controller.state`, `Controller.currentState` or `Controller.dispatch(...)` are accessed.
+the internal state machine is started (meaning accepting actions, mutating and reducing), depending on the `ControllerStart` parameter available in the builders. the default selection is `ControllerStart.Lazy`, which starts the state machine once `Controller.state` or `Controller.dispatch(...)` are accessed.
 
 # errors
 
