@@ -31,7 +31,7 @@ fun stubbedStateUpdatesTextViewText() {
     val view = View(controller.apply { stub() })
     
     // when
-    controller.stub.emitState(State(value = expectedValue))
+    controller.stub.emitState(State(counterValue = expectedValue))
     
     // then
     onView(withId(R.id.valueTextView))
