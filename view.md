@@ -39,13 +39,13 @@ override fun onCreate(savedInstanceState: Bundle?) {
     setContentView(R.layout.activity_main)
 
     val controller = scope.createController(
-        initialState = State(value = savedInstanceState?.getInt(counterValueKey) ?: 0),
+        initialState = State(counter = savedInstanceState?.getInt(counterValueKey) ?: 0),
         ...
     )
 }
 
 override fun onSaveInstanceState(outState: Bundle) {
     super.onSaveInstanceState(outState)
-    outState.putInt(counterValueKey, controller.currentState.value)
+    outState.putInt(counterValueKey, controller.state.value.counter)
 }
 ```
