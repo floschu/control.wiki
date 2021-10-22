@@ -1,6 +1,7 @@
 * [controller](https://github.com/floschu/control/wiki/controller)
 * [view](https://github.com/floschu/control/wiki/view)
 * [transformations](https://github.com/floschu/control/wiki/transformations)
+* [effects](https://github.com/floschu/control/wiki/effects)
 * [controller testing](https://github.com/floschu/control/wiki/controller-testing)
 * [view testing](https://github.com/floschu/control/wiki/view-testing)
 * [logging](https://github.com/floschu/control/wiki/logging)
