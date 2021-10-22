@@ -6,6 +6,6 @@ interface EffectController<Action, State, Effect> : Controller<Action, State> {
 }
 ```
 
-The `effects` [Flow] is received in a fan-out fashion, which means one emission will be emitted to one collector only.
+The `effects` `Flow` is received in a fan-out fashion, which means one emission can be collected by one collector only.
 
 When creating an `EffectController` via `CoroutineScope.createEffectController`, `Effect`s can be emitted from within `Mutation`-, `Reducer`- and all `Transformer`-contexts via `emitEffect(Effect)`
