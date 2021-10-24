@@ -15,13 +15,13 @@ a regular `Controller` is built via extension function on a `CoroutineScope`
 
 ``` kotlin
 // action triggered by view
-sealed class Action {
-    data class SetValue(val value: Int) : Action()
+sealed interface Action {
+    data class SetValue(val value: Int) : Action
 }
  
 // mutation that is used to alter the state
-private sealed class Mutation {
-    data class SetMutatedValue(val mutatedValue: Int) : Mutation()
+private sealed interface Mutation {
+    data class SetMutatedValue(val mutatedValue: Int) : Mutation
 }
  
 // immutable state
