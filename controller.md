@@ -1,6 +1,6 @@
 A [Controller](https://github.com/floschu/control/tree/develop/control-core/src/main/kotlin/at/florianschuster/control/Controller.kt) is an ui-independent class that controls the state of a view. The role of a `Controller` is to separate business-logic from view-logic. A `Controller` has no dependency to the view, so it can easily be unit tested.
 
-<p align="center"><img alt="flow" width="800" src="https://github.com/floschu/control/blob/develop/.media/controller_flow.png?raw=true"></p>
+<p align="center" ><img alt="flow" width="800" src="https://github.com/floschu/control/blob/develop/.media/controller_flow.png?raw=true"></p>
 
 ``` kotlin
 interface Controller<Action, State> {
