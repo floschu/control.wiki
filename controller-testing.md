@@ -66,5 +66,5 @@ testCoroutineScope.advanceTimeBy(delayTimeMillis = 5000)
 
 # examples
 
-*   [CounterControllerTest](https://github.com/floschu/control/tree/develop/examples/example-counter/src/test/kotlin/at/florianschuster/control/androidcounter/CounterControllerTest.kt) for [CounterController](https://github.com/floschu/control/tree/develop/examples/example-counter/src/main/kotlin/at/florianschuster/control/androidcounter/CounterController.kt)
-*   [GithubViewModelTest](https://github.com/floschu/control/tree/develop/examples/android-github/src/main/kotlin/at/florianschuster/control/androidgithub/search/GithubViewModelTest.kt) for [GithubViewModel](https://github.com/floschu/control/tree/develop/examples/example-github/src/main/kotlin/at/florianschuster/control/androidgithub/search/GithubViewModel.kt)
+*   [CounterControllerTest](https://github.com/floschu/control/blob/develop/examples/kotlin-counter/src/test/kotlin/at/florianschuster/control/kotlincounter/CounterControllerTest.kt) for [CounterController](https://github.com/floschu/control/blob/develop/examples/kotlin-counter/src/main/kotlin/at/florianschuster/control/kotlincounter/CounterController.kt)
+*   [SearchViewModelTest](https://github.com/floschu/control/blob/develop/examples/android-github/src/test/kotlin/at/florianschuster/control/androidgithub/search/SearchViewModelTest.kt) for [SearchViewModel](https://github.com/floschu/control/blob/develop/examples/android-github/src/main/kotlin/at/florianschuster/control/androidgithub/search/SearchViewModel.kt)
