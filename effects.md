@@ -10,5 +10,5 @@ The `effects` `Flow` is received in a fan-out fashion, which means one emission 
 
 When creating an `EffectController` via `CoroutineScope.createEffectController`, `Effect`s can be emitted from within `Mutation`-, `Reducer`- and all `Transformer`-contexts via `emitEffect(Effect)`
 
-example
+# example
 * [SearchViewModel](https://github.com/floschu/control/blob/develop/examples/android-github/src/main/kotlin/at/florianschuster/control/androidgithub/search/SearchViewModel.kt)
