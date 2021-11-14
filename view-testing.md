@@ -41,5 +41,5 @@ fun stubbedStateUpdatesTextViewText() {
 
 # examples
 
-*   [CounterViewTest](https://github.com/floschu/control/tree/develop/examples/example-counter/src/androidTest/kotlin/at/florianschuster/control/counterexample/CounterViewTest.kt) for [CounterView](https://github.com/floschu/control/tree/develop/examples/example-counter/src/main/kotlin/at/florianschuster/control/counterexample/CounterView.kt)
-*   [GithubViewTest](https://github.com/floschu/control/tree/develop/examples/example-github/src/androidTest/kotlin/at/florianschuster/control/githubexample/search/GithubViewTest.kt) for [GithubView](https://github.com/floschu/control/tree/develop/examples/example-github/src/main/kotlin/at/florianschuster/control/githubexample/search/GithubView.kt)
+*   [CounterViewTest](https://github.com/floschu/control/blob/develop/examples/android-counter/src/androidTest/kotlin/at/florianschuster/control/androidcounter/CounterViewTest.kt) for [CounterView](https://github.com/floschu/control/blob/develop/examples/android-counter/src/main/kotlin/at/florianschuster/control/androidcounter/CounterView.kt)
+*   [SearchViewTest](https://github.com/floschu/control/blob/develop/examples/android-github/src/androidTest/kotlin/at/florianschuster/control/androidgithub/search/SearchViewTest.kt) for [SearchView](https://github.com/floschu/control/blob/develop/examples/android-github/src/main/kotlin/at/florianschuster/control/androidgithub/search/SearchView.kt)
