@@ -17,10 +17,8 @@ class View(
             .launchIn(scope = viewScope)
             
         // bind Controller.state to view
-        valueController.state.map { it.counterValue }
-            .distinctUntilChanged()
-            .map { "$it" }
-            .onEach { valueTextView.text = it }
+        valueController.state
+            .onEach { state -> valueTextView.text = "value: ${state.counterValue}" }
             .launchIn(scope = viewScope)
     }
 }
