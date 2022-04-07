@@ -1,6 +1,6 @@
 # state
 
-to test a `Controller` use `Controller.state.value`:
+to test a `Controller` use `Controller.state`:
 
 ``` kotlin
 private val testScope = TestScope(UnconfinedTestDispatcher())
