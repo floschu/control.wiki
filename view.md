@@ -27,7 +27,7 @@ class View(
 here [FlowBinding](https://github.com/ReactiveCircus/FlowBinding) is used to transform android view events into a `Flow`
 
 # state saving
-on **Android** process death is a common thing. It is possible to get the latest state via `Controller.currentState` to save it or parts of it and later retrieve it again to set as `Controller.initialState`.
+on **Android** process death is a common thing. It is possible to get the latest state via `Controller.state.value` to save it or parts of it and later retrieve it again to set as `Controller.initialState`.
 
 ``` kotlin
 private val counterValueKey = "value_ key"
