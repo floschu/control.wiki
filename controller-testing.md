@@ -1,6 +1,6 @@
-# currentState
+# state
 
-to test a `Controller` either use `Controller.state.value`:
+to test a `Controller` use `Controller.state.value`:
 
 ``` kotlin
 private val testScope = TestScope(UnconfinedTestDispatcher())
@@ -19,41 +19,9 @@ fun testController() {
 }
 ```
 
-# state
-
-or test the `Controller.state` `Flow`. this can be done fairly easy with a `TestFlow` from [coroutines-test-extensions](https://github.com/floschu/coroutines-test-extensions):
-
-``` kotlin
-private val testScope = TestScope()
-
-@Test
-fun testController() {
-    // given
-    val sut = // create Controller from testCoroutineScope
-    val testFlow = sut.state.testIn(scope = testCoroutineScope)
-
-    // when
-    sut.action(Action.SetValue(3))
-    testCoroutineScope.advanceTimeBy(5000)
-
-    // then
-    testFlow expect noErrors()
-    testFlow expect emissionCount(2)
-    testFlow expect emissions(
-       State(0), // initial state
-       State(3) // after action
-    )
-
-    sut.cancel()
-    testFlow expect regularCompletion()
-}
-```
-
 when not using a `TestFlow` testing can also be done with `val states: List<State> = controller.state.toList()`.
 
 # delay controls
-
-when using delay controls inside a `Controller`, build it with a `TestCoroutineScope`.
 
 ``` kotlin
 val testScope = TestScope()
