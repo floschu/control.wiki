@@ -1,6 +1,6 @@
 # currentState
 
-to test a `Controller` either use `Controller.currentState`:
+to test a `Controller` either use `Controller.state.value`:
 
 ``` kotlin
 private val testCoroutineScope = TestCoroutineScope()
