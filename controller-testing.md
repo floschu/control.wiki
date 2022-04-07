@@ -12,7 +12,7 @@ fun testController() {
 
     // when
     sut.action(Action.SetCounter(3))
-    testCoroutineScope.advanceTimeBy(5000)
+    testScope.advanceTimeBy(5000)
 
     // then
     assertEquals(3, sut.state.value.counterValue)
