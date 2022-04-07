@@ -3,12 +3,12 @@
 to test a `Controller` either use `Controller.state.value`:
 
 ``` kotlin
-private val testCoroutineScope = TestCoroutineScope()
+private val testScope = TestScope(UnconfinedTestDispatcher())
 
 @Test
 fun testController() {
     // given
-    val sut = // create Controller from testCoroutineScope
+    val sut = // create Controller from testScope
 
     // when
     sut.action(Action.SetCounter(3))
@@ -24,7 +24,7 @@ fun testController() {
 or test the `Controller.state` `Flow`. this can be done fairly easy with a `TestFlow` from [coroutines-test-extensions](https://github.com/floschu/coroutines-test-extensions):
 
 ``` kotlin
-private val testCoroutineScope = TestCoroutineScope()
+private val testScope = TestScope()
 
 @Test
 fun testController() {
@@ -56,12 +56,12 @@ when not using a `TestFlow` testing can also be done with `val states: List<Stat
 when using delay controls inside a `Controller`, build it with a `TestCoroutineScope`.
 
 ``` kotlin
-val testCoroutineScope = TestCoroutineScope()
-val sut = testCoroutineScope.createController<Action, Mutation, State>(
+val testScope = TestScope()
+val sut = testScope.createController<Action, Mutation, State>(
     initialState = State(value = 0),
     ...
 )
-testCoroutineScope.advanceTimeBy(delayTimeMillis = 5000)
+testScope.advanceTimeBy(delayTimeMillis = 5000)
 ```
 
 # examples
