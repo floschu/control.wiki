@@ -19,7 +19,7 @@ fun testController() {
 }
 ```
 
-when not using a `TestFlow` testing can also be done with `val states: List<State> = controller.state.toList()`.
+when not using a `Flow` testing framework, one can also use `val states: List<State> = controller.state.toList()` to verify states
 
 # delay controls
 
