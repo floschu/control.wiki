@@ -30,7 +30,7 @@ here [FlowBinding](https://github.com/ReactiveCircus/FlowBinding) is used to tra
 on **Android** process death is a common thing. It is possible to get the latest state via `Controller.state.value` to save it or parts of it and later retrieve it again to set as `Controller.initialState`.
 
 ``` kotlin
-private val counterValueKey = "value_ key"
+private const val counterValueKey = "value_ key"
 
 override fun onCreate(savedInstanceState: Bundle?) {
     super.onCreate(savedInstanceState)
