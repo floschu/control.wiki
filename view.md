@@ -12,7 +12,7 @@ class View(
     fun onCreate() {
         // bind view actions to Controller.action
        setValueButton.clicks()
-            .map { ValueController.Action.SetValue(value = 3) }
+            .map { Action.SetValue(value = 3) }
             .onEach { valueController.dispatch(it) }
             .launchIn(scope = viewScope)
             
