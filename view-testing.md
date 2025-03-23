@@ -41,4 +41,4 @@ fun stubbedStateUpdatesTextViewText() {
 
 # example
 
-*   [CounterViewTest](https://github.com/floschu/control/blob/develop/examples/android-counter/src/androidTest/kotlin/at/florianschuster/control/androidcounter/CounterViewTest.kt) for [CounterView](https://github.com/floschu/control/blob/develop/examples/android-counter/src/main/kotlin/at/florianschuster/control/androidcounter/CounterView.kt)
+*   [CounterScreenTest](https://github.com/floschu/control/blob/develop/examples/android-counter/src/androidTest/kotlin/at/florianschuster/control/counter/CounterScreenTest.kt) for [CounterScreen](https://github.com/floschu/control/blob/develop/examples/android-counter/src/main/kotlin/at/florianschuster/control/counter/CounterScreen.kt)
