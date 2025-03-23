@@ -11,7 +11,7 @@ when stubbed, `Controller.mutate()` and `Controller.reduce()` are not executed.
 fun valueButtonClickTriggersCorrectAction() {
     // given
     val controller = //create ValueController
-    val view = View(controller.apply { stub() })
+    val view = View(controller.apply { toStub() })
     
     // when
     onView(withId(R.id.setValueButton)).perform(click())
