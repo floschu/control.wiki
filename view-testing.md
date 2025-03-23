@@ -14,7 +14,7 @@ fun valueButtonClickTriggersCorrectAction() {
     val view = ViewScreen(controller.apply { toStub() })
     
     // when
-    onView(withId(R.id.setValueButton)).perform(click())
+    onNodeWithTag("setValueButton").performClick()
     
     // then
     assertEquals(
@@ -34,8 +34,7 @@ fun stubbedStateUpdatesTextViewText() {
     controller.stub.emitState(State(counterValue = expectedValue))
     
     // then
-    onView(withId(R.id.valueTextView))
-        .check(matches(withText("$testValue")))
+    onNodeWithTag("valueTextView").assertTextEquals("$testValue")
 }
 ```
 
