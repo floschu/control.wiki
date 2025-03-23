@@ -1,4 +1,4 @@
-a consumer or view that binds its ui to a controller, can be tested by accessing the `Controller.stub()`. once accessed, the `Controller` is stubbed and cannot be un-stubbed.
+a consumer or view that binds its ui to a controller, can be tested by accessing the `Controller.toStub()`. once accessed, the `Controller` is stubbed and cannot be un-stubbed.
 
 when stubbed, `Controller.mutate()` and `Controller.reduce()` are not executed.
 
@@ -36,6 +36,18 @@ fun stubbedStateUpdatesTextViewText() {
     // then
     onView(withId(R.id.valueTextView))
         .check(matches(withText("$testValue")))
+}
+```
+
+# TestOnlyStub Annotation
+
+[TestOnlyStub](https://github.com/floschu/control/blob/develop/control-core/src/commonMain/kotlin/at/florianschuster/control/stub.kt#L8) is an annotation that marks the `toStub `extension function to remind users to not use it in production.
+
+In tests, either suppress the annotation per test/class/file or suppress it for the whole test target.
+
+``` kotlin
+compilerOptions {
+    optIn.add("at.florianschuster.control.TestOnlyStub")
 }
 ```
 
