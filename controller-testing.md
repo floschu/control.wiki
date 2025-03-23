@@ -34,4 +34,4 @@ testScope.advanceTimeBy(delayTimeMillis = 5000)
 
 # example
 
-*   [CounterControllerTest](https://github.com/floschu/control/blob/develop/examples/kotlin-counter/src/test/kotlin/at/florianschuster/control/kotlincounter/CounterControllerTest.kt) for [CounterController](https://github.com/floschu/control/blob/develop/examples/kotlin-counter/src/main/kotlin/at/florianschuster/control/kotlincounter/CounterController.kt)
+*   [CounterControllerTest](https://github.com/floschu/control/blob/develop/examples/kotlin-counter/src/test/kotlin/at/florianschuster/control/counter/CounterControllerTest.kt) for [CounterController](https://github.com/floschu/control/blob/develop/examples/kotlin-counter/src/main/kotlin/at/florianschuster/control/counter/CounterController.kt)
