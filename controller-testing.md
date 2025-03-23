@@ -32,7 +32,6 @@ val sut = testScope.createController<Action, Mutation, State>(
 testScope.advanceTimeBy(delayTimeMillis = 5000)
 ```
 
-# examples
+# example
 
 *   [CounterControllerTest](https://github.com/floschu/control/blob/develop/examples/kotlin-counter/src/test/kotlin/at/florianschuster/control/kotlincounter/CounterControllerTest.kt) for [CounterController](https://github.com/floschu/control/blob/develop/examples/kotlin-counter/src/main/kotlin/at/florianschuster/control/kotlincounter/CounterController.kt)
-*   [SearchViewModelTest](https://github.com/floschu/control/blob/develop/examples/android-github/src/test/kotlin/at/florianschuster/control/androidgithub/search/SearchViewModelTest.kt) for [SearchViewModel](https://github.com/floschu/control/blob/develop/examples/android-github/src/main/kotlin/at/florianschuster/control/androidgithub/search/SearchViewModel.kt)
