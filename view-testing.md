@@ -28,7 +28,7 @@ fun stubbedStateUpdatesTextViewText() {
     // given
     val expectedValue = 42
     val controller = //create ValueController
-    val view = View(controller.apply { stub() })
+    val view = View(controller.apply { toStub() })
     
     // when
     controller.stub.emitState(State(counterValue = expectedValue))
